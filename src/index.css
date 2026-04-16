@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: "Inter", sans-serif;
+  
+  --color-dark-blue: #0A1F44;
+  --color-electric-blue: #007BFF;
+  --color-glass: rgba(255, 255, 255, 0.05);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-dark-blue text-white font-sans antialiased;
+    background: linear-gradient(135deg, #0A1F44 0%, #050E20 100%);
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-bold uppercase tracking-tight;
+    line-height: 1.1;
+  }
+}
+
+.immersive-card {
+  @apply bg-glass border border-glass-border rounded-lg p-4 flex flex-col;
+}
+
+.top-bar-bg {
+  @apply bg-blue-500/10 border-b-2 border-electric-blue;
+}
+
+.btn-immersive {
+  @apply px-4 py-2 rounded font-bold text-[13px] inline-flex items-center justify-center gap-1.5 transition-transform active:scale-95;
+}
+
+.map-filter {
+  filter: grayscale(1) invert(1) contrast(1.2);
+}
+
+/* Custom scrollbar for immersive feel */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-electric-blue);
+  border-radius: 3px;
+}
